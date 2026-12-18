@@ -10,3 +10,8 @@ check-ss2-bus:
 check-ss2-bridge:
 	$(CC) $(ss2_flags) -UNDEBUG $(ss2_dir)test-stp2220.c ic/stp22xx/.libs/nme_ic_stp22xx.a -Lmachine/sun/.libs -lnme-machine-sun $(ss2_libs) -o test-stp2220
 	./test-stp2220
+.PHONY: check-ss2-calendar
+check-ss2-calendar:
+	$(CC) $(ss2_flags) $(ss2_dir)test-calendar.c $(ss2_libs) -o test-calendar
+	./test-calendar
+	./test-calendar threaded
